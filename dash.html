@@ -78,7 +78,7 @@
 </style>
 </head>
 <body>
-<div role="status" style="background:#fff3ce;color:#513c00;padding:9px 14px;text-align:center;font:700 13px Tahoma,Arial,sans-serif">نسخة تجريبية مستقلة — غير متصلة بالحسابات الحقيقية. لا تُدخل رمز المتجر.</div>
+<div id="connectionMode" role="status" style="background:#fff3ce;color:#513c00;padding:9px 14px;text-align:center;font:700 13px Tahoma,Arial,sans-serif">نسخة تجريبية مستقلة — غير متصلة بالحسابات الحقيقية. لا تُدخل رمز المتجر.</div>
 <div id="pinView" style="display:none">
   <div class="logo"></div>
   <p style="color:var(--mute);margin:0 0 10px">كرم ستور — لوحة الحسابات</p>
@@ -106,7 +106,22 @@
 <div class="toast" id="toast"></div>
 
 <script src="config.js"></script>
+<script>
+  /* Dashboard only: reuse the already-published, PIN-protected production endpoint.
+     Sales/admin/owner configurations remain disconnected in this repository. */
+  if (!/[?&]demo=1(?:&|$)/.test(location.search)) {
+    delete window.MOCK_API;
+    window.KARAM = { API: 'https://script.google.com/macros/s/AKfycbyIvR45_PnT4Sovod5cjFup4SqPPZLnPUNrmr4RNqvWluHWJiFWgLPlYSRXUlaByjAVxA/exec' };
+    document.getElementById('connectionMode').textContent = 'الحسابات الحالية — عرض فقط • قسم رأس المال 2027 بانتظار الربط النهائي';
+  }
+</script>
 <script src="api.js"></script>
+<script>
+  (function () { var request = window.call; window.call = function (fn, args) {
+    if (fn === 'dash_data' || (fn === 'api_login' && args && args[1] === 'dash')) return request(fn, args);
+    return Promise.reject(new Error('هذه الصفحة للقراءة فقط'));
+  }; })();
+</script>
 <script>
   /* لوحة الحسابات: للعرض بس — ما فيها ولا زر بيغيّر شي بالنظام. بتتحدّث لحالها كل ما تنفتح وكل 5 دقايق. */
   var previewMode = /[?&]demo=1(?:&|$)/.test(location.search);
