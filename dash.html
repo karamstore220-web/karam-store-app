@@ -109,7 +109,8 @@
 <script src="api.js"></script>
 <script>
   /* لوحة الحسابات: للعرض بس — ما فيها ولا زر بيغيّر شي بالنظام. بتتحدّث لحالها كل ما تنفتح وكل 5 دقايق. */
-  var PK = 'karam_dash_pin', CK = 'karam_dash_cache', cur = null;
+  var previewMode = /[?&]demo=1(?:&|$)/.test(location.search);
+  var PK = previewMode ? 'demo_karam_dash_pin' : 'karam_dash_live_pin_v2', CK = previewMode ? 'demo_karam_dash_cache' : 'karam_dash_live_cache_v2', cur = null;
   var SOC = { fb: ['📘', '#1877f2'], ig: ['📸', 'linear-gradient(45deg,#f9a825,#e1306c,#7b2ff7)'], wa: ['💬', '#25d366'], web: ['🌐', '#15566d'], map: ['📍', '#c5221f'] };
   function $(id) { return document.getElementById(id); }
   function esc(s) { var d = document.createElement('div'); d.textContent = s == null ? '' : s; return d.innerHTML; }
@@ -168,7 +169,6 @@
     var s = d.summary || {}, c = s.current || {}, h = '';
     $('asof').textContent = 'حتى ' + (s.today || '') + ' · الدولار ' + f(s.rate) + (cached ? ' · جارٍ التحديث…' : '');
 
-    h += capitalView(d.capital);
     var L = d.shopLinks || [];
     if (L.length) {
       h += '<h2>🔗 صفحات المحل <small>اضغطي على الأيقونة لتشاركيها</small></h2><div class="social">';
@@ -224,6 +224,7 @@
     }));
     if (s.unconfirmed || s.negatives) h += '<div class="tiles" style="margin-top:10px">' + tile('❓', 'أصناف غير مؤكدة', s.unconfirmed, '', s.unconfirmed ? 'warn' : '') + tile('➖', 'أصناف رصيدها سالب', s.negatives, '', s.negatives ? 'neg' : '') + '</div>';
 
+    h += capitalView(d.capital);
     $('body').innerHTML = h;
   }
 
