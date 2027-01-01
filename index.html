@@ -122,7 +122,7 @@
 </style>
 </head>
 <body>
-<div role="status" style="background:#fff3ce;color:#513c00;padding:9px 14px;text-align:center;font:700 13px Tahoma,Arial,sans-serif">نسخة تجريبية مستقلة — غير متصلة بالحسابات الحقيقية. لا تُدخل رمز المتجر.</div>
+<div id="saleConnection" role="status" style="background:#edf5ee;color:#27452b;padding:7px;text-align:center;font:700 13px Tahoma,Arial,sans-serif">وضع المعاينة • لا تسجّل مبيعات حقيقية</div>
 <div id="pinView" class="card" style="display:none">
   <div class="logo"></div>
   <label id="pinLbl">رمز الدخول</label>
@@ -280,6 +280,12 @@
 </div>
 
 <script src="config.js"></script>
+<script>
+if (!/[?&]demo=1/.test(location.search) && !/[?&]m=owner/.test(location.search) && !window.FORCE_OWNER) {
+  window.KARAM = { API: 'https://script.google.com/macros/s/AKfycbyIvR45_PnT4Sovod5cjFup4SqPPZLnPUNrmr4RNqvWluHWJiFWgLPlYSRXUlaByjAVxA/exec' };
+  document.getElementById('saleConnection').textContent = 'كرم ستور 2027 • البيع الفعلي';
+}
+</script>
 <script src="api.js"></script>
 <script>
   /* ============ التخزين عالجهاز ============ */
